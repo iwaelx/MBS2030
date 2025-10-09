@@ -1,0 +1,14 @@
+
+[theme]
+base="light"
+primaryColor="#e11d48"  # rose-600
+backgroundColor="#ffffff"
+secondaryBackgroundColor="#f8fafc"
+textColor="#0f172a"
+font="sans serif"
+
+[server]
+headless = true
+
+[client]
+toolbarMode = "viewer"
