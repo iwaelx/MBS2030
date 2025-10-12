@@ -1,30 +1,29 @@
+# PhysAge – حاسبة العمر الفسيولوجي (Streamlit, Arabic, SQLite)
 
-# لوحة التحكم - العمر البيولوجي HRV (Streamlit)
+تطبيق **Streamlit** لحساب العمر الفسيولوجي اعتمادًا على HRV (طريقة nHRV = RMSSD / √MeanRR) مع بروتوكول توصيات ذكي حسب فرق العمر (ΔAge)، و**حفظ اختياري** للنتائج في **SQLite**.
 
-تطبيق Streamlit بسيط لتقدير **العمر البيولوجي** بالاعتماد على HRV مع لوحات تفاعلية.
-يدعم إضافة مشاركين وتصدير النتائج إلى Excel.
-
-## النشر على Streamlit Community Cloud
-
-1. ارفع هذا المجلد إلى مستودع على GitHub (مثلاً: `streamlit-hrv-dashboard`).
-2. ادخل إلى [Streamlit Community Cloud](https://share.streamlit.io) وسجّل الدخول بحساب GitHub.
-3. أنشئ تطبيقًا جديدًا وحدّد المستودع والفرع، واجعل **ملف التشغيل**: `app.py`.
-4. سيتم تثبيت الحزم من `requirements.txt` تلقائيًا وتشغيل التطبيق.
-
-> **ملاحظة**: يتم إنشاء ملفي `participants_data.csv` و `hrv_model.pkl` تلقائيًا في وقت التشغيل إن لم يكونا موجودين.
-
-## بنية المشروع
-```text
-streamlit-hrv-dashboard/
-├─ app.py
-├─ requirements.txt
-├─ .streamlit/
-│  └─ config.toml
-└─ README.md
-```
-
-## التطوير المحلي
+## التشغيل محليًا
 ```bash
+python -m venv .venv
+# macOS/Linux
+source .venv/bin/activate
+# Windows
+# .venv\Scripts\activate
+
 pip install -r requirements.txt
 streamlit run app.py
 ```
+سيفتح التطبيق على: http://localhost:8501
+
+## الملفات
+- `app.py` — واجهة Streamlit بالعربية (RTL)، مع زر **احسب واحفظ** وخيار تفعيل/تعطيل الحفظ.
+- `hrv.py` — حساب MeanRR و nHRV و BMI والعمر الفسيولوجي.
+- `protocol.py` — محرك التوصيات حسب ΔAge و nHRV و BMI والنبض والمنطقة.
+- `db.py` — تهيئة وحفظ البيانات في SQLite (`physage.db`) + تصدير CSV.
+- `requirements.txt` — الاعتمادات.
+- `LICENSE` — رخصة MIT.
+- `.gitignore` — تجاهل ملفات البيئة والبناء.
+- `config.toml` — إعداد عنوان التطبيق بالعربية لـ Streamlit Cloud.
+
+## ملاحظة
+هذا التطبيق تعليمي/بحثي وليس جهازًا طبيًا.
